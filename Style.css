@@ -1,0 +1,77 @@
+body {
+  margin: 0;
+  background: #0c0c0c;
+  color: white;
+  font-family: "PT Sans Narrow", sans-serif;
+}
+
+/* HERO */
+.reveal {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  position: relative;
+}
+
+/* IMAGE */
+.reveal__inner {
+  height: 100%;
+  width: min(100vh, 100vw);
+  transform: scale(0.5);
+}
+
+.reveal__inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("https://assets.codepen.io/204808/Meisje_met_de_parel.jpg") center/cover no-repeat;
+}
+
+/* TITLE */
+.reveal__title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+/* TEXT SIZE */
+.main-title {
+  font-size: clamp(2rem, 5vw, 4rem);
+  transition: 0.3s;
+}
+
+/* SUB TEXT */
+.sub-title {
+  opacity: 0;
+  margin-top: 10px;
+}
+
+/* MOVE LEFT */
+.reveal__title.active {
+  left: 5%;
+  transform: translate(0, -50%);
+  text-align: left;
+}
+
+/* SCRAMBLE */
+.scramble {
+  font-size: clamp(1rem, 2.5vw, 2rem);
+  display: flex;
+}
+
+.scramble div {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ONLY show final letters */
+.scramble div::before {
+  content: attr(data-char);
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-100%);
+  color: white;
+}
